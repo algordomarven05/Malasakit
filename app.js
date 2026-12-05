@@ -2,11 +2,11 @@ const STORAGE_KEY = 'malasakitQueueSystem';
 
 const defaultState = {
   programs: [
-    { id: 'medical', name: 'Medical Assistance', code: 'MED' },
-    { id: 'diyos', name: 'PCSO / DOH Assistance', code: 'HEA' },
-    { id: 'burial', name: 'Burial Assistance', code: 'BRL' },
-    { id: 'education', name: 'Educational Assistance', code: 'EDU' },
-    { id: 'transport', name: 'Transportation Assistance', code: 'TRN' },
+    { id: 'pcso', name: 'PCSO', code: 'PCSO' },
+    { id: 'dswd', name: 'DSWD', code: 'DSWD' },
+    { id: 'maifip-doh', name: 'MAIFIP from DOH', code: 'MAIFIP' },
+    { id: 'maip', name: 'MAIP', code: 'MAIP' },
+    { id: 'philhealth', name: 'PhilHealth', code: 'PHIL' },
     { id: 'other', name: 'Other Assistance', code: 'OTH' }
   ],
   tickets: [],
@@ -18,6 +18,12 @@ function loadState() {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
   const today = new Date().toLocaleDateString('en-CA');
   if (!saved) return structuredClone(defaultState);
+
+  const oldPrograms = saved.programs;
+  if (oldPrograms && oldPrograms.some(program => program.id === 'medical' || program.id === 'diyos')) {
+    saved.programs = structuredClone(defaultState.programs);
+  }
+
   if (saved.date !== today) {
     saved.date = today;
     saved.tickets = [];
@@ -189,7 +195,6 @@ document.querySelectorAll('.bottom-nav button').forEach(button => {
 document.getElementById('counterSelect').addEventListener('change', renderStaff);
 
 document.getElementById('programForm').addEventListener('submit', event => {
-  event.preventEventDefault?.();
   event.preventDefault();
   const nameInput = document.getElementById('programName');
   const codeInput = document.getElementById('programCode');

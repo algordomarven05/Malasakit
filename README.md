@@ -2,6 +2,17 @@
 
 A responsive, browser-based queue system for a Malasakit Center. It separates queues by assistance program and supports kiosk ticketing, staff calls, now-serving display, and program management.
 
+## Available programs
+
+The initial kiosk includes:
+
+- PCSO
+- DSWD
+- MAIFIP from DOH
+- MAIP
+- PhilHealth
+- Other Assistance
+
 ## Run locally
 
 Open `index.html` in a modern browser, or serve the folder:
