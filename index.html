@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malasakit Center Queue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Malasakit Center</h1>
+      <p>Program-based Queue System</p>
+    </div>
+    <div id="clock" class="clock" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <section id="kioskView" class="view active" aria-labelledby="kioskTitle">
+      <h2 id="kioskTitle">Select a Program</h2>
+      <div id="programGrid" class="program-grid"></div>
+    </section>
+
+    <section id="staffView" class="view" aria-labelledby="staffTitle">
+      <div class="section-heading">
+        <h2 id="staffTitle">Staff Counter</h2>
+        <label for="counterSelect">Counter
+          <select id="counterSelect">
+            <option value="Counter 1">Counter 1</option>
+            <option value="Counter 2">Counter 2</option>
+            <option value="Counter 3">Counter 3</option>
+            <option value="Counter 4">Counter 4</option>
+          </select>
+        </label>
+      </div>
+      <div id="staffContent"></div>
+    </section>
+
+    <section id="displayView" class="view" aria-labelledby="displayTitle">
+      <h2 id="displayTitle">Now Serving</h2>
+      <div id="displayContent" class="display-content"></div>
+    </section>
+
+    <section id="manageView" class="view" aria-labelledby="manageTitle">
+      <div class="section-heading">
+        <h2 id="manageTitle">Manage Programs</h2>
+      </div>
+      <form id="programForm" class="program-form">
+        <input id="programName" type="text" placeholder="Program name" required>
+        <input id="programCode" type="text" placeholder="Queue code, e.g. MED" maxlength="6" required>
+        <button type="submit">Add Program</button>
+      </form>
+      <div id="programList" class="program-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" data-view="kioskView" class="active">Kiosk</button>
+    <button type="button" data-view="staffView">Staff</button>
+    <button type="button" data-view="displayView">Display</button>
+    <button type="button" data-view="manageView">Manage</button>
+  </nav>
+
+  <dialog id="ticketDialog">
+    <div class="ticket">
+      <p class="ticket-brand">Malasakit Center</p>
+      <p id="ticketProgram"></p>
+      <strong id="ticketNumber"></strong>
+      <p id="ticketTime"></p>
+    </div>
+    <div class="dialog-actions">
+      <button id="printTicket" type="button">Print Ticket</button>
+      <button id="closeTicket" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

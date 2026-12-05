@@ -1,0 +1,127 @@
+:root {
+  --blue: #0b4f8a;
+  --blue-dark: #07365f;
+  --gold: #f4b942;
+  --light: #f4f7fb;
+  --text: #17324d;
+  --white: #fff;
+  --danger: #b42318;
+  --success: #087a55;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--light);
+  min-height: 100vh;
+}
+
+.app-header {
+  background: var(--blue);
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 4%;
+  border-bottom: 5px solid var(--gold);
+}
+
+.app-header h1, .app-header p { margin: 0; }
+.app-header p { margin-top: 4px; opacity: 0.85; }
+.clock { font-size: 1.1rem; text-align: right; }
+
+main { max-width: 1100px; margin: 24px auto 90px; padding: 0 20px; }
+.view { display: none; }
+.view.active { display: block; }
+
+.view > h2, .section-heading h2 { margin-top: 0; }
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.program-card {
+  border: 0;
+  border-radius: 12px;
+  min-height: 150px;
+  padding: 20px;
+  background: var(--white);
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(11, 79, 138, 0.12);
+  cursor: pointer;
+  font-size: 1.15rem;
+  font-weight: bold;
+  border-top: 6px solid var(--gold);
+}
+
+.program-card span { display: block; font-size: 0.9rem; margin-top: 8px; color: #5c7085; }
+.program-card:hover { transform: translateY(-2px); }
+
+.section-heading { display: flex; justify-content: space-between; align-items: center; }
+.section-heading select, .program-form input { padding: 10px; border: 1px solid #bdcad7; border-radius: 6px; }
+
+.queue-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.queue-panel { background: var(--white); border-radius: 10px; padding: 16px; box-shadow: 0 3px 12px rgba(0,0,0,.08); }
+.queue-panel h3 { margin-top: 0; }
+
+.queue-number { font-size: 2.5rem; font-weight: bold; color: var(--blue); }
+.queue-actions { display: flex; gap: 8px; margin-top: 12px; }
+.queue-actions button, .program-form button, .dialog-actions button, .program-row button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: bold;
+}
+.queue-actions button.danger, .program-row button.danger { background: var(--danger); }
+
+.display-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.serving-card { background: var(--blue-dark); color: var(--white); border-radius: 12px; padding: 28px; text-align: center; }
+.serving-card h3 { margin: 0; }
+.serving-card strong { display: block; font-size: 4.5rem; color: var(--gold); }
+
+.program-form { display: flex; gap: 8px; margin-bottom: 16px; }
+.program-form input { flex: 1; }
+.program-list { display: grid; gap: 8px; }
+.program-row { display: flex; justify-content: space-between; align-items: center; background: var(--white); border-radius: 8px; padding: 12px 16px; }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--white);
+  border-top: 1px solid #dce4ec;
+  z-index: 10;
+}
+.bottom-nav button { min-height: 64px; border: 0; background: transparent; color: #587087; font-weight: bold; }
+.bottom-nav button.active { color: var(--blue); border-top: 4px solid var(--gold); }
+
+#ticketDialog { width: 320px; border: 0; border-radius: 10px; text-align: center; }
+.ticket { border: 2px dashed #7d8d9d; border-radius: 8px; padding: 18px; }
+.ticket strong { display: block; font-size: 3.5rem; color: var(--blue); }
+.ticket-brand { font-weight: bold; }
+.dialog-actions { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.dialog-actions button:last-child { background: #687b8d; }
+
+@media (max-width: 600px) {
+  .app-header { align-items: flex-start; }
+  .clock { font-size: .85rem; }
+  .section-heading { align-items: flex-start; gap: 12px; }
+  .program-form { flex-direction: column; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #ticketDialog, #ticketDialog * { visibility: visible; }
+  #ticketDialog { position: absolute; left: 0; top: 0; }
+  .dialog-actions { display: none; }
+}
